@@ -1,0 +1,11 @@
+{
+  "entry": "attach-hsw-plug",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [{ "type": "face", "body": "Plate", "index": 0, "point": [150, 150, 10] }],
+    "columns": 2,
+    "pitch": 20.0,
+    "clearance": 0.0
+  },
+  "expect": { "error": "invalid_input", "message": "larger than the hex plug" }
+}

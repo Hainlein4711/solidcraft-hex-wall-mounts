@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "hex-wall-mounts",
+  "name": "Hex Wall Mounts",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.57.0",
+  "summary": "Parametric hex-wall attachments compatible with Honeycomb Storage Wall (HSW) & GOEWS (42 mm Gridfinity-pitch): hex plugs, inserts, 45° cleats & hex tiles.",
+  "description": "README.md",
+  "category": "brackets",
+  "tags": [
+    "hsw",
+    "honeycomb",
+    "goews",
+    "gridfinity",
+    "hex-wall",
+    "wall-mount",
+    "brackets",
+    "organizer",
+    "3d-printing",
+    "mounting"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "hex-wall-mounts-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-hsw-plug.png",
+      "role": "image"
+    },
+    {
+      "path": "images/hsw-insert.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-goews-cleat.png",
+      "role": "image"
+    },
+    {
+      "path": "images/goews-tile.png",
+      "role": "image"
+    }
+  ]
+}

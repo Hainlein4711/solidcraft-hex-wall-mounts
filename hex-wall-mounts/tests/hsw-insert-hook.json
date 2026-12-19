@@ -1,0 +1,11 @@
+{
+  "entry": "hsw-insert",
+  "params": {
+    "insert_type": "hook",
+    "arm_length": 30.0
+  },
+  "expect": {
+    "reply": { "result": { "insert_type": "hook" } },
+    "model": { "body_count": 1 }
+  }
+}

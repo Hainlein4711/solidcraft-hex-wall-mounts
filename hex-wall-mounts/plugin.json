@@ -1,0 +1,135 @@
+{
+  "id": "hex-wall-mounts",
+  "name": "Hex Wall Mounts",
+  "version": "0.1.0",
+  "min_host_version": "0.57.0",
+  "description": "Parametric hex-wall attachments compatible with Honeycomb Storage Wall (HSW) and GOEWS (42 mm Gridfinity-pitch hex tiles and 45° cleats): place hex plugs or cleats on any flat face, or generate standalone inserts and tiles.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "hex-wall-mounts.wasm",
+    "commands": [
+      "inspect.measure",
+      "model.faces",
+      "solid.box",
+      "solid.cylinder",
+      "solid.cone",
+      "sketch.create",
+      "sketch.line",
+      "sketch.finish",
+      "solid.extrude"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Hex Wall Mounts",
+        "entries": ["attach-hsw-plug", "hsw-insert", "attach-goews-cleat", "goews-tile"]
+      }
+    ],
+    "entries": [
+      {
+        "name": "attach-hsw-plug",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach HSW Hex Plugs",
+          "x-solidcraft-field-order": "declared",
+          "required": ["faces"],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat faces where HSW-compatible hex plugs will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": { "version": 1, "accept": ["face"] }
+            },
+            "plug_size": {
+              "type": "string",
+              "title": "Hex plug size",
+              "default": "wall-cell",
+              "oneOf": [
+                { "const": "wall-cell", "title": "20 mm wall cell (direct)" },
+                { "const": "insert-13", "title": "13 mm hollow insert plug" }
+              ]
+            },
+            "depth": { "type": "number", "title": "Plug depth (mm)", "default": 8.0, "minimum": 5.0, "maximum": 15.0 },
+            "columns": { "type": "integer", "title": "Columns", "default": 2, "minimum": 1, "maximum": 4 },
+            "rows": { "type": "integer", "title": "Rows", "default": 1, "minimum": 1, "maximum": 3 },
+            "pitch": { "type": "number", "title": "Grid pitch (mm)", "default": 23.6, "minimum": 20.0, "maximum": 50.0 },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.8 },
+            "angle": { "type": "number", "title": "Rotation on face (°)", "default": 0.0, "minimum": 0.0, "maximum": 360.0 }
+          }
+        }
+      },
+      {
+        "name": "hsw-insert",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "HSW-Compatible Hex Insert",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "insert_type": {
+              "type": "string",
+              "title": "Insert type",
+              "default": "hollow",
+              "oneOf": [
+                { "const": "hollow", "title": "Hollow (13 mm hex socket)" },
+                { "const": "screw", "title": "Screw mount (round bore)" },
+                { "const": "hook", "title": "J-hook insert" }
+              ]
+            },
+            "wall_depth": { "type": "number", "title": "Wall depth (mm)", "default": 8.0, "minimum": 5.0, "maximum": 15.0 },
+            "bore_diameter": { "type": "number", "title": "Screw bore diameter (mm, screw type)", "default": 4.2, "minimum": 2.5, "maximum": 10.0 },
+            "arm_length": { "type": "number", "title": "Hook arm length (mm, hook type)", "default": 30.0, "minimum": 12.0, "maximum": 80.0 },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.8 }
+          }
+        }
+      },
+      {
+        "name": "attach-goews-cleat",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach GOEWS 45° Cleats",
+          "x-solidcraft-field-order": "declared",
+          "required": ["faces"],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat faces where 42 mm pitch GOEWS-compatible cleats will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": { "version": 1, "accept": ["face"] }
+            },
+            "columns": { "type": "integer", "title": "Columns (42 mm Gridfinity pitch)", "default": 2, "minimum": 1, "maximum": 5 },
+            "cleat_width": { "type": "number", "title": "Cleat width (mm)", "default": 24.0, "minimum": 16.0, "maximum": 36.0 },
+            "cleat_depth": { "type": "number", "title": "Cleat stand-off depth (mm)", "default": 6.0, "minimum": 4.0, "maximum": 10.0 },
+            "cleat_height": { "type": "number", "title": "Cleat height (mm)", "default": 16.0, "minimum": 12.0, "maximum": 24.0 },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.8 },
+            "angle": { "type": "number", "title": "Rotation on face (°)", "default": 0.0, "minimum": 0.0, "maximum": 360.0 }
+          }
+        }
+      },
+      {
+        "name": "goews-tile",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "GOEWS 42 mm Hex Tile",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "columns": { "type": "integer", "title": "Hex columns (42 mm pitch)", "default": 3, "minimum": 2, "maximum": 5 },
+            "rows": { "type": "integer", "title": "Hex rows (36.37 mm pitch)", "default": 2, "minimum": 2, "maximum": 4 },
+            "tile_thickness": { "type": "number", "title": "Tile thickness (mm)", "default": 8.0, "minimum": 6.0, "maximum": 12.0 },
+            "cell_wall": { "type": "number", "title": "Hex cell wall thickness (mm)", "default": 3.2, "minimum": 2.4, "maximum": 5.0 },
+            "screw_diameter": { "type": "number", "title": "Corner screw hole diameter (mm)", "default": 4.5, "minimum": 3.5, "maximum": 6.0 }
+          }
+        }
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-hex-wall-mounts"
+  }
+}
