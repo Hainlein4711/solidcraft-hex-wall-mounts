@@ -1,5 +1,7 @@
 # Hex Wall Mounts for SolidCraft
 
+> **Moved to [Wall Mounts](https://github.com/Hainlein4711/solidcraft-wall-mounts).** All tools of this plugin are now part of Wall Mounts, together with the SKÅDIS, openGrid, HSW/GOEWS and workshop-wall tools. This plugin gets no further updates.
+
 ![Hex Wall Mounts overview](images/workshop-card.png)
 
 Parametric **hex-wall attachments** for [SolidCraft](https://solidcraft.io/), compatible with **Honeycomb Storage Wall (HSW)** (`20 mm` / `13 mm` hex cells) and **GOEWS** (`42 mm` Gridfinity-pitch hex tiles and 45° cleats). Built as exact native geometry in clean-room Rust/WebAssembly (`craft:plugin@0.2.0`).
